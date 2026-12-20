@@ -4,7 +4,7 @@ Interactive security intelligence portfolio project: defensive detection rules, 
 
 **[Live public demo](https://eshablink.github.io/threatlens-ai/)** · [Backup demo](https://threatlens-ai-esha.lavishrat32.chatgpt.site) · No signup, API key, database, or server wake-up. Use the preloaded sample; click an event to investigate or open Model lab to inspect validation-selected results.
 
-**Demo video:** Pending (set `DEMO_VIDEO_URL` in `src/links.ts` when published).
+**[Watch the 75-second demo video (MP4)](https://eshablink.github.io/threatlens-ai/demo.mp4)** — captioned recording of the live app.
 
 ## Screenshots
 

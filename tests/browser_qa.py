@@ -50,6 +50,6 @@ with sync_playwright() as pw:
  print('PASS phone overview no page overflow')
  mp.get_by_role('button',name='Open navigation').click(); mp.get_by_role('button',name='Model lab',exact=True).click(); assert mp.get_by_role('heading',name='Model lab',exact=True).is_visible(); assert mp.evaluate('document.documentElement.scrollWidth <= innerWidth'); print('PASS mobile navigation and Model lab')
  assert p.get_by_role('link',name='GitHub repository').get_attribute('href')=='https://github.com/Eshablink/threatlens-ai'
- assert p.get_by_text('Demo video · pending',exact=True).is_visible(); print('PASS sidebar repository link and intentional placeholder')
+ assert p.get_by_role('link',name='Demo video').get_attribute('href')=='https://eshablink.github.io/threatlens-ai/demo.mp4'; print('PASS sidebar repository and public demo video links')
  assert p.locator('.bars').count()==7; assert 'Dec' in p.locator('.bars').first.get_attribute('title'); p.locator('.bars').first.hover(); assert p.locator('.chart-tooltip').first.is_visible(); print('PASS chart tooltip and abbreviated dates')
  b.close()
