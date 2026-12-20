@@ -2,7 +2,7 @@
 
 Interactive security intelligence portfolio project: defensive detection rules, browser-side Isolation Forest inference, a searchable event explorer, and transparent model evaluation.
 
-**[Live public demo](https://threatlens-ai-esha.lavishrat32.chatgpt.site)** · No signup, API key, database, or server wake-up. Use the preloaded sample; click an event to investigate or open Model lab to inspect validation-selected results.
+**[Live public demo](https://eshablink.github.io/threatlens-ai/)** · [Backup demo](https://threatlens-ai-esha.lavishrat32.chatgpt.site) · No signup, API key, database, or server wake-up. Use the preloaded sample; click an event to investigate or open Model lab to inspect validation-selected results.
 
 **Demo video:** Pending (set `DEMO_VIDEO_URL` in `src/links.ts` when published).
 
@@ -22,7 +22,7 @@ npm test
 npm run dev
 ```
 
-Or run `npm run build` to generate the static `dist/` directory. The UI is React + TypeScript; no API key or backend is required. For GitHub Pages, create a public repository with these files, set the default branch to main, and enable GitHub Actions as the Pages source in Settings → Pages. The included workflow tests and deploys the project.
+Or run `npm run build` to generate the static `dist/` directory. The UI is React + TypeScript; no API key or backend is required. The public demo is deployed on GitHub Pages. The included GitHub Actions workflow tests and deploys the project from `main`; for a fork, enable GitHub Actions as the Pages source in Settings → Pages.
 
 ## Architecture
 
