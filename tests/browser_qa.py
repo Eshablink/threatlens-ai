@@ -11,8 +11,8 @@ with sync_playwright() as pw:
  p=c.new_page(); errors=[]; p.on('pageerror',lambda e:errors.append(str(e))); p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
  t=time.monotonic();p.goto(URL);p.get_by_role('dialog',name='Guided tour').wait_for(); print('Fresh context first render seconds:',round(time.monotonic()-t,3))
  assert p.get_by_text('Explore the overview').is_visible()
- p.get_by_role('button',name='Next',exact=True).click(); assert p.get_by_text('Investigate events',exact=True).is_visible()
- p.get_by_role('button',name='Next',exact=True).click();assert p.get_by_text('Understand model performance').is_visible()
+ p.get_by_role('dialog',name='Guided tour').get_by_role('button',name='Next',exact=True).click(); assert p.get_by_text('Investigate events',exact=True).is_visible()
+ p.get_by_role('dialog',name='Guided tour').get_by_role('button',name='Next',exact=True).click();assert p.get_by_text('Understand model performance').is_visible()
  p.get_by_role('button',name='Finish').click();p.reload();p.get_by_role('button',name='View event windows').wait_for();assert not p.get_by_role('dialog',name='Guided tour').count();print('PASS tour all 3 steps and persistence')
  p.get_by_role('button',name='Load sample').click()
  assert p.get_by_role('button',name='View event windows').inner_text().find('840')>=0
