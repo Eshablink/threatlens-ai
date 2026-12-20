@@ -1,0 +1,28 @@
+name: Browser QA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci && npm run build
+      - run: pip install playwright==1.51.0 && python -m playwright install --with-deps chromium
+      - name: Run browser regression checks on static build
+        run: |
+          mkdir -p served/threatlens-ai
+          cp -r dist/. served/threatlens-ai/
+          python -m http.server 8765 --bind 127.0.0.1 --directory served &
+          python tests/browser_qa.py
