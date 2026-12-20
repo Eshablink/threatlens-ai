@@ -1,0 +1,34 @@
+name: Record live demo
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/record_demo.py'
+      - '.github/workflows/record-demo.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 && python -m playwright install --with-deps chromium
+      - name: Record deployed website and encode MP4
+        run: python scripts/record_demo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ThreatLens_AI_Demo
+          path: public/demo.mp4
+          if-no-files-found: error
+      - name: Save recorded video to repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/demo.mp4
+          git commit -m 'Add recorded ThreatLens AI portfolio demo'
+          git push origin HEAD:main
