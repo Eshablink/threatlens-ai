@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {score,assess,evaluate,parseCSV,Model,Row} from '../src/engine';
+const model:Model=JSON.parse(readFileSync('public/model.json','utf8')),rows:Row[]=JSON.parse(readFileSync('public/sample.json','utf8'));
+test('browser inference matches sklearn reference for every event',()=>{for(const r of rows)assert.ok(Math.abs(score(r,model)-r.reference_score!)<1e-7)});
+test('holdout metrics match Python',()=>{const e=evaluate(rows,model,model.metrics.threshold);for(const k of ['tp','fp','tn','fn','precision','recall','f1'] as const)assert.ok(Math.abs(e[k]-model.metrics[k])<1e-8)});
+test('defensive rules detect repeated failures',()=>{const a=assess({...rows[0],features:[30,3,100,100,0]},model,.7);assert.equal(a.severity,'High');assert.match(a.technique,/T1110/)});
+test('CSV rejects invalid values',()=>assert.throws(()=>parseCSV('id,timestamp,source,host,failed_logins,unique_ports,requests,bytes_kb,off_hours\na,2026-01-01,192.0.2.1,auth,-1,3,4,5,0')));
+test('valid CSV parses only features',()=>assert.equal(parseCSV('id,timestamp,source,host,failed_logins,unique_ports,requests,bytes_kb,off_hours\na,2026-01-01,192.0.2.1,auth,1,3,4,5,0')[0].features[0],1));
+import {baselineScore,explain} from '../src/engine';
+test('baseline browser scores and metrics match Python',()=>{for(const r of rows)assert.ok(Math.abs(baselineScore(r,model.baseline)-r.baseline_reference_score!)<1e-7);const m=evaluate(rows,model,model.baseline.metrics.threshold,'baseline');for(const k of ['tp','fp','tn','fn','precision','recall','f1'] as const)assert.ok(Math.abs(m[k]-model.baseline.metrics[k])<1e-8)});
+test('investigator describes matching rule and observed values',()=>{let a=assess({...rows[0],features:[30,3,100,100,0]},model,.7);assert.match(explain(a).trigger,/failed logins/);assert.match(explain(a).evidence,/30 failed logins/);assert.match(explain(a).summary,/not confirmation/)});
+test('independent benchmark composition and validation size',()=>{assert.equal(rows.length,840);assert.equal(rows.filter(r=>r.label!=='Normal').length,140);assert.equal(new Set(rows.map(r=>r.host)).size,4);assert.equal(model.metrics.validation,420)});

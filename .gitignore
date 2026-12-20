@@ -3,5 +3,8 @@ dist/
 __pycache__/
 .venv/
 *.pyc
+
 .env
 .env.*
+kdd-results.json
+*.gz
